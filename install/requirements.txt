@@ -1,8 +1,6 @@
 -r requirements-base.txt
-# Windows/Linux NVIDIA GPU requirements
-# cu130/cu132 wheels drop Maxwell/Pascal (sm_50/sm_60). Tesla M40 is sm_52.
-# CUDA 12.6 is the newest official index that still ships those kernels.
---extra-index-url https://download.pytorch.org/whl/cu126
+# Windows/Linux NVIDIA GPU requirements (NVIDIA Tesla T4 and newer, sm_75+)
+--extra-index-url https://download.pytorch.org/whl/cu130
 torch==2.11.0
 torchvision==0.26.0
 torchaudio==2.11.0

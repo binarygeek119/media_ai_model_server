@@ -33,7 +33,7 @@ Before becoming a patron or installing the free model, please be aware of the fo
 
 - **Hardware Requirements**: NVIDIA GPUs are fully supported. Any NVIDIA GPUs older than the NVIDIA 1080 will likely not work. AMD, Intel, and MacOS are supported in Beta. These configurations have limited users so far and may encounter issues.
 
-- **NVIDIA Docker Image**: The default NVIDIA Docker image in this fork is geared specifically to a **Tesla M40 24GB** (compute capability `sm_52`, CUDA 12.6 PyTorch wheels). It may not work on other NVIDIA GPUs, especially newer cards that expect CUDA 13.x wheels. The Intel and AMD Docker/install paths are unchanged from upstream.
+- **NVIDIA Docker Image**: The default NVIDIA Docker image (`latest`/`cuda`) now targets **NVIDIA Tesla T4 and newer** (compute capability `sm_75+`, CUDA 13.0 PyTorch wheels). The legacy Tesla M40 24GB image (`sm_52`, CUDA 12.6 wheels) is still published under the `teslam40` tag for older Maxwell cards. The Intel and AMD Docker/install paths are unchanged from upstream.
 
 - **Performance on CPU**: While CPU is supported, it will be much slower compared to running on a GPU.
 
@@ -47,15 +47,22 @@ Published images for this fork are available on GitHub Container Registry:
 
 | Image | Tag(s) | Dockerfile | Notes |
 | --- | --- | --- | --- |
-| NVIDIA CUDA | `ghcr.io/binarygeek119/media_ai_model_server:latest`<br>`ghcr.io/binarygeek119/media_ai_model_server:cuda` | `Dockerfile` | Geared to **Tesla M40 24GB** (`sm_52`) using PyTorch CUDA **12.6** wheels. May not work on other NVIDIA GPUs. |
+| NVIDIA CUDA | `ghcr.io/binarygeek119/media_ai_model_server:latest`<br>`ghcr.io/binarygeek119/media_ai_model_server:cuda` | `Dockerfile` | Targets **Tesla T4 and newer** (`sm_75+`) using PyTorch CUDA **13.0** wheels. |
+| NVIDIA CUDA (Tesla M40) | `ghcr.io/binarygeek119/media_ai_model_server:teslam40` | `Dockerfile-teslam40` | Legacy image for **Tesla M40 24GB** (`sm_52`) using PyTorch CUDA **12.6** wheels. |
 | Intel XPU | `ghcr.io/binarygeek119/media_ai_model_server:intel` | `Dockerfile-intel` | Unchanged Intel XPU path. |
-| AMD ROCm | `ghcr.io/binarygeek119/media_ai_model_server:amd` | `Dockerfile-amd` | PyTorch ROCm **7.2** wheels from `install/requirements-amd.txt`. Untouched by the NVIDIA M40 pin. |
+| AMD ROCm | `ghcr.io/binarygeek119/media_ai_model_server:amd` | `Dockerfile-amd` | PyTorch ROCm **7.2** wheels from `install/requirements-amd.txt`. |
 
 ### Build locally
 
-**NVIDIA (Tesla M40-oriented):**
+**NVIDIA (Tesla T4 and newer, CUDA 13.0):**
 ```bash
 docker build -t ai_model_server \
+  --build-arg GITHUB_TOKEN=$(gh auth token) .
+```
+
+**NVIDIA (legacy Tesla M40, CUDA 12.6):**
+```bash
+docker build -f Dockerfile-teslam40 -t ai_model_server \
   --build-arg GITHUB_TOKEN=$(gh auth token) .
 ```
 

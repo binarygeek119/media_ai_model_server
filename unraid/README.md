@@ -4,13 +4,14 @@ Ready-to-use Unraid Docker templates for this fork of the AI model server.
 
 | Template | Image tag | GPU |
 | --- | --- | --- |
-| `media-ai-model-server.xml` | `latest` (`cuda`) | NVIDIA (CUDA) |
+| `media-ai-model-server.xml` | `latest` (`cuda`) | NVIDIA (CUDA, Tesla T4+) |
+| `media-ai-model-server-teslam40.xml` | `teslam40` | NVIDIA (CUDA, Tesla M40) |
 | `media-ai-model-server-amd.xml` | `amd` | AMD (ROCm) |
 | `media-ai-model-server-intel.xml` | `intel` | Intel (XPU) |
 
-The NVIDIA image is tuned for a **Tesla M40 24GB** (`sm_52`, CUDA 12.6
-wheels). Other CUDA cards, in particular newer ones that expect CUDA 13.x,
-may not work with this image.
+The default NVIDIA image (`latest`/`cuda`) targets **Tesla T4 and newer**
+(`sm_75+`, CUDA 13.0 wheels). The legacy Tesla M40 image is published under
+the `teslam40` tag (`sm_52`, CUDA 12.6 wheels).
 
 ## Install
 

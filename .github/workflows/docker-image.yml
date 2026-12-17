@@ -30,6 +30,10 @@ jobs:
             file: ./Dockerfile
             latest: true
             extra_tag: cuda
+          - name: teslam40
+            file: ./Dockerfile-teslam40
+            latest: false
+            extra_tag: teslam40
           - name: intel
             file: ./Dockerfile-intel
             latest: false
